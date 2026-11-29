@@ -1,0 +1,300 @@
+[
+  {
+    "id": "l1_tab",
+    "type": "tab",
+    "label": "Level 1 - IoT Wokwi",
+    "disabled": false,
+    "info": ""
+  },
+  {
+    "id": "l1_broker",
+    "type": "mqtt-broker",
+    "name": "EMQX publik",
+    "broker": "broker.emqx.io",
+    "port": "1883",
+    "clientid": "",
+    "autoConnect": true,
+    "usetls": false,
+    "protocolVersion": "4",
+    "keepalive": "60",
+    "cleansession": true,
+    "autoUnsubscribe": true,
+    "birthTopic": "",
+    "birthQos": "0",
+    "birthRetain": "false",
+    "birthPayload": "",
+    "birthMsg": {},
+    "closeTopic": "",
+    "closeQos": "0",
+    "closeRetain": "false",
+    "closePayload": "",
+    "closeMsg": {},
+    "willTopic": "",
+    "willQos": "0",
+    "willRetain": "false",
+    "willPayload": "",
+    "willMsg": {},
+    "userProps": "",
+    "sessionExpiry": ""
+  },
+  {
+    "id": "l1_ui",
+    "type": "ui-base",
+    "name": "IoT Level 1",
+    "path": "/level1",
+    "includeClientData": true,
+    "acceptsClientConfig": [
+      "ui-notification",
+      "ui-control"
+    ],
+    "showPathInSidebar": false,
+    "showPageTitle": true,
+    "navigationStyle": "default",
+    "titleBarStyle": "default"
+  },
+  {
+    "id": "l1_theme",
+    "type": "ui-theme",
+    "name": "Tema",
+    "colors": {
+      "surface": "#ffffff",
+      "primary": "#0094CE",
+      "bgPage": "#eeeeee",
+      "groupBg": "#ffffff",
+      "groupOutline": "#cccccc"
+    },
+    "sizes": {
+      "pagePadding": "12px",
+      "groupGap": "12px",
+      "groupBorderRadius": "4px",
+      "widgetGap": "12px"
+    }
+  },
+  {
+    "id": "l1_page",
+    "type": "ui-page",
+    "name": "Home",
+    "ui": "l1_ui",
+    "path": "/home",
+    "icon": "home",
+    "layout": "grid",
+    "theme": "l1_theme",
+    "breakpoints": [
+      {
+        "name": "Default",
+        "px": "0",
+        "cols": "3"
+      },
+      {
+        "name": "Tablet",
+        "px": "576",
+        "cols": "6"
+      },
+      {
+        "name": "Small Desktop",
+        "px": "768",
+        "cols": "9"
+      },
+      {
+        "name": "Desktop",
+        "px": "1024",
+        "cols": "12"
+      }
+    ],
+    "order": 1,
+    "className": "",
+    "visible": "true",
+    "disabled": "false"
+  },
+  {
+    "id": "l1_grp",
+    "type": "ui-group",
+    "name": "Kontrol IoT",
+    "page": "l1_page",
+    "width": "6",
+    "height": "1",
+    "order": -1,
+    "showTitle": true,
+    "className": "",
+    "visible": "true",
+    "disabled": "false"
+  },
+  {
+    "z": "l1_tab",
+    "x": 150,
+    "y": 140,
+    "wires": [
+      [
+        "l1_angka"
+      ]
+    ],
+    "id": "l1_in_suhu",
+    "type": "mqtt in",
+    "name": "Suhu (sensor)",
+    "topic": "iot/2410020032/sensor/suhu",
+    "qos": "0",
+    "datatype": "auto-detect",
+    "broker": "l1_broker",
+    "nl": false,
+    "rap": true,
+    "rh": 0,
+    "inputs": 0
+  },
+  {
+    "z": "l1_tab",
+    "x": 400,
+    "y": 140,
+    "wires": [
+      [
+        "l1_gauge"
+      ]
+    ],
+    "id": "l1_angka",
+    "type": "function",
+    "name": "Ke angka",
+    "func": "const v = Number(msg.payload);\nif (!isFinite(v)) return null;\nmsg.payload = v;\nreturn msg;",
+    "outputs": 1,
+    "timeout": 0,
+    "noerr": 0,
+    "initialize": "",
+    "finalize": "",
+    "libs": []
+  },
+  {
+    "z": "l1_tab",
+    "x": 640,
+    "y": 140,
+    "wires": [],
+    "id": "l1_gauge",
+    "type": "ui-gauge",
+    "name": "Suhu",
+    "group": "l1_grp",
+    "order": 1,
+    "width": 6,
+    "height": 4,
+    "gtype": "gauge-half",
+    "gstyle": "needle",
+    "title": "Suhu",
+    "units": "°C",
+    "icon": "",
+    "prefix": "",
+    "suffix": "",
+    "segments": [
+      {
+        "from": "0",
+        "color": "#5cd65c"
+      },
+      {
+        "from": "30",
+        "color": "#ffc800"
+      },
+      {
+        "from": "35",
+        "color": "#ea5353"
+      }
+    ],
+    "min": 0,
+    "max": 50,
+    "sizeThickness": 16,
+    "sizeGap": 4,
+    "sizeKeyThickness": 8,
+    "styleRounded": true,
+    "styleGlow": false,
+    "className": ""
+  },
+  {
+    "z": "l1_tab",
+    "x": 400,
+    "y": 220,
+    "wires": [
+      [
+        "l1_out_led"
+      ]
+    ],
+    "id": "l1_sw_led",
+    "type": "ui-switch",
+    "name": "LED",
+    "label": "LED",
+    "group": "l1_grp",
+    "order": 2,
+    "width": 3,
+    "height": 1,
+    "passthru": false,
+    "decouple": "false",
+    "topic": "topic",
+    "topicType": "msg",
+    "style": "",
+    "onvalue": "ON",
+    "onvalueType": "str",
+    "onicon": "",
+    "oncolor": "",
+    "offvalue": "OFF",
+    "offvalueType": "str",
+    "officon": "",
+    "offcolor": "",
+    "animate": false,
+    "className": ""
+  },
+  {
+    "z": "l1_tab",
+    "x": 640,
+    "y": 220,
+    "wires": [],
+    "id": "l1_out_led",
+    "type": "mqtt out",
+    "name": "aktuator/led",
+    "topic": "iot/2410020032/aktuator/led",
+    "qos": "0",
+    "retain": "false",
+    "respTopic": "",
+    "contentType": "",
+    "userProps": "",
+    "correl": "",
+    "expiry": "",
+    "broker": "l1_broker"
+  },
+  {
+    "z": "l1_tab",
+    "x": 150,
+    "y": 300,
+    "wires": [
+      [
+        "l1_txt_led",
+        "l1_sw_led"
+      ]
+    ],
+    "id": "l1_in_st_led",
+    "type": "mqtt in",
+    "name": "status/led",
+    "topic": "iot/2410020032/status/led",
+    "qos": "0",
+    "datatype": "auto-detect",
+    "broker": "l1_broker",
+    "nl": false,
+    "rap": true,
+    "rh": 0,
+    "inputs": 0
+  },
+  {
+    "z": "l1_tab",
+    "x": 640,
+    "y": 300,
+    "wires": [],
+    "id": "l1_txt_led",
+    "type": "ui-text",
+    "group": "l1_grp",
+    "order": 3,
+    "width": 3,
+    "height": 1,
+    "name": "Status LED",
+    "label": "Status LED",
+    "format": "{{msg.payload}}",
+    "layout": "row-spread",
+    "style": false,
+    "font": "",
+    "fontSize": 16,
+    "color": "#717171",
+    "wrapText": false,
+    "className": ""
+  }
+]
